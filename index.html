@@ -16,25 +16,18 @@
 
     <!-- 
         Chosen Palette: "Executive Slate & Institutional Gold"
-        Background: #F8FAFC (Slate 50) - Neutral, professional document base.
-        Accent: #B45309 (Amber 700) - Represents institutional capital and value.
-        Secondary: #0F172A (Slate 900) - Deep navy for headers and trust.
+        Background: #F8FAFC (Slate 50)
+        Accent: #B45309 (Amber 700)
+        Secondary: #0F172A (Slate 900)
     -->
 
     <!-- 
         Application Structure Plan:
-        1. PERSISTENT LEFT SIDEBAR: Navigational anchor always visible on desktop.
-        2. DYNAMIC CONTENT AREA: Switches between 7 high-density modules.
-        3. CASE STUDY GRID: Comprehensive Indonesia-specific data cards with "Deal Logic".
+        1. PERSISTENT LEFT SIDEBAR: Navigational anchor pinned to the left.
+        2. DYNAMIC CONTENT AREA: Switches between 8 modules using the showPage() function.
+        3. CASE STUDY GRID: Data-driven cards for Indonesia (Module 03) and Regional (Module 04).
         4. LOGIC ENGINE: Decision tree for asset eligibility (HGB vs Hak Milik).
-        5. LORENA AUDIT: Direct critique of current business initiatives.
-    -->
-
-    <!-- 
-        Visualization & Content Choices:
-        - Allocation Gap Chart: Bar chart to prove the "Indonesia Paradox" (GDP vs Deployment).
-        - Disclosure Links: Every case study links directly to the official IFC project portal.
-        - Logic Tree: Replaces SVG with structured CSS borders to show bankability flow.
+        5. LORENA AUDIT: Direct strategic critique based on verified precedents.
     -->
 
     <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
@@ -80,14 +73,26 @@
 
         /* Custom UI Accents */
         .logic-card { border-left: 4px solid #B45309; transition: transform 0.2s; }
-        .logic-card:hover { transform: translateY(-2px); shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        .logic-card:hover { transform: translateY(-2px); box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1); }
         
+        .critique-green { border-left: 4px solid #10B981; background-color: #ECFDF5; }
+        .critique-red { border-left: 4px solid #EF4444; background-color: #FEF2F2; }
+
         .fade-in {
             animation: fadeIn 0.4s ease-out;
         }
         @keyframes fadeIn {
             from { opacity: 0; transform: translateY(10px); }
             to { opacity: 1; transform: translateY(0); }
+        }
+
+        .flow-arrow::after {
+            content: '▼';
+            display: block;
+            text-align: center;
+            color: #94A3B8;
+            font-size: 1.2rem;
+            margin: 0.5rem 0;
         }
     </style>
 </head>
@@ -96,7 +101,7 @@
     <!-- Persistent Header -->
     <header class="h-16 bg-white border-b border-slate-200 flex items-center justify-between px-8 z-30 shrink-0">
         <div class="flex items-center gap-4">
-            <div class="bg-slate-900 text-white w-10 h-10 flex items-center justify-center font-bold text-xs rounded shadow-lg">IFC</div>
+            <div class="bg-slate-900 text-white w-10 h-10 flex items-center justify-center font-bold text-xs rounded shadow-lg text-center leading-none">IFC</div>
             <div>
                 <h1 class="text-xl font-bold text-slate-900 tracking-tight">Lorena Strategic Brief</h1>
                 <p class="text-[10px] text-slate-500 uppercase tracking-widest font-bold">Officer Analysis // Indonesia Strategy 2025</p>
@@ -104,7 +109,7 @@
         </div>
         <div class="hidden md:flex items-center gap-6">
             <div class="text-right">
-                <p class="text-[10px] font-bold text-slate-400 uppercase">Sector</p>
+                <p class="text-[10px] font-bold text-slate-400 uppercase">Sector Focus</p>
                 <p class="text-xs font-bold text-slate-700">Infrastructure & Agribusiness</p>
             </div>
             <div class="h-8 w-px bg-slate-200"></div>
@@ -132,7 +137,7 @@
             <div class="p-8 border-t border-slate-200 bg-white">
                 <div class="bg-slate-50 p-4 rounded-xl border border-slate-100">
                     <p class="text-[10px] font-bold text-slate-400 uppercase mb-2">Officer Advice</p>
-                    <p class="text-[11px] text-slate-600 leading-relaxed italic">"IFC funds scale and decarbonization. Framing is 80% of the battle."</p>
+                    <p class="text-[11px] text-slate-600 leading-relaxed italic">"Capital follows bankability. Retrofitting depots is the fastest path."</p>
                 </div>
             </div>
         </aside>
@@ -143,9 +148,9 @@
             <!-- 01. DASHBOARD -->
             <section id="dashboard" class="page-view p-12 space-y-12">
                 <div class="max-w-5xl">
-                    <h2 class="text-4xl font-bold text-slate-900 mb-4">The Indonesia Paradox</h2>
+                    <h2 class="text-4xl font-bold text-slate-900 mb-4 tracking-tight">The Indonesia Paradox</h2>
                     <p class="text-slate-600 text-lg leading-relaxed max-w-3xl mb-12">
-                        Indonesia is the economic heart of ASEAN, yet our internal data shows massive under-allocation. The "Deployment Gap" exists not because of a lack of capital, but a lack of bankable, high-governance projects.
+                        Indonesia anchors $35\%$ of ASEAN's GDP but accounts for less than $15\%$ of IFC's regional deployment. This "Allocation Gap" is the primary mandate for the current fiscal cycle.
                     </p>
 
                     <div class="grid grid-cols-1 lg:grid-cols-3 gap-10">
@@ -158,11 +163,11 @@
                         <div class="space-y-6">
                             <div class="bg-slate-900 text-white p-8 rounded-2xl shadow-xl">
                                 <p class="text-[10px] font-bold text-slate-400 uppercase mb-2">Allocation Gap</p>
-                                <div class="text-4xl font-playfair mb-2">35% vs 14%</div>
-                                <p class="text-xs text-slate-400 leading-relaxed">Indonesia's GDP share in ASEAN vs. IFC regional commitment.</p>
+                                <div class="text-5xl font-playfair text-amber-500 mb-2">21%</div>
+                                <p class="text-xs text-slate-400 leading-relaxed uppercase tracking-tighter">Under-Allocated Market</p>
                             </div>
                             <div class="bg-rose-50 border border-rose-100 p-8 rounded-2xl">
-                                <h4 class="text-xs font-bold text-rose-800 uppercase mb-2">Primary Blocker</h4>
+                                <h4 class="text-xs font-bold text-rose-800 uppercase mb-2 tracking-widest">Primary Blocker</h4>
                                 <p class="text-xs text-rose-700 leading-relaxed">
                                     70% of Indonesian corporate projects fail Due Diligence on <strong>Land Title (HGB)</strong> or <strong>ESG Performance Standards</strong>.
                                 </p>
@@ -175,35 +180,35 @@
             <!-- 02. MECHANICS -->
             <section id="mechanics" class="page-view hidden p-12">
                 <div class="max-w-5xl space-y-12">
-                    <h2 class="text-3xl font-bold">World Bank Group: How It Works</h2>
+                    <h2 class="text-3xl font-bold text-slate-900">Decoding the Ecosystem</h2>
                     <div class="overflow-hidden border border-slate-200 rounded-xl">
                         <table class="w-full text-left text-sm">
-                            <thead class="bg-slate-50 border-b border-slate-200">
+                            <thead class="bg-slate-50 border-b border-slate-200 text-slate-500">
                                 <tr>
-                                    <th class="px-6 py-4 font-bold text-slate-600 uppercase text-xs">Entity</th>
-                                    <th class="px-6 py-4 font-bold text-slate-600 uppercase text-xs">Target</th>
-                                    <th class="px-6 py-4 font-bold text-slate-600 uppercase text-xs">Instrument</th>
-                                    <th class="px-6 py-4 font-bold text-slate-600 uppercase text-xs">Lorena Use Case</th>
+                                    <th class="px-6 py-4 font-bold uppercase text-xs">Entity</th>
+                                    <th class="px-6 py-4 font-bold uppercase text-xs">Target</th>
+                                    <th class="px-6 py-4 font-bold uppercase text-xs">Instrument</th>
+                                    <th class="px-6 py-4 font-bold uppercase text-xs">Lorena Case</th>
                                 </tr>
                             </thead>
-                            <tbody class="divide-y divide-slate-100">
+                            <tbody class="divide-y divide-slate-100 text-slate-700 leading-relaxed">
                                 <tr>
                                     <td class="px-6 py-4 font-bold">IBRD / IDA</td>
-                                    <td class="px-6 py-4">Govt (Ministries)</td>
+                                    <td class="px-6 py-4">Govt (G2G)</td>
                                     <td class="px-6 py-4">Sovereign Loans</td>
-                                    <td class="px-6 py-4">Policy reform for SMEs</td>
+                                    <td class="px-6 py-4 italic">Regulatory transit reform</td>
                                 </tr>
-                                <tr class="bg-amber-50/40">
-                                    <td class="px-6 py-4 font-bold text-amber-800">IFC</td>
+                                <tr class="bg-amber-50/30">
+                                    <td class="px-6 py-4 font-bold text-amber-800">IFC (Private)</td>
                                     <td class="px-6 py-4 font-medium">Private Sector</td>
                                     <td class="px-6 py-4 font-medium">Equity/Debt/Mezz</td>
-                                    <td class="px-6 py-4 font-bold text-amber-900">Project Financing</td>
+                                    <td class="px-6 py-4 font-bold text-amber-900 underline">Project Financing</td>
                                 </tr>
                                 <tr>
                                     <td class="px-6 py-4 font-bold">MIGA</td>
                                     <td class="px-6 py-4">Lenders</td>
-                                    <td class="px-6 py-4">Risk Guarantees</td>
-                                    <td class="px-6 py-4">Insurance against FX change</td>
+                                    <td class="px-6 py-4">Guarantees</td>
+                                    <td class="px-6 py-4 italic">Risk insurance for co-debt</td>
                                 </tr>
                             </tbody>
                         </table>
@@ -215,26 +220,28 @@
             <section id="case-studies" class="page-view hidden p-12">
                 <div class="max-w-6xl space-y-12">
                     <header class="border-b border-slate-100 pb-8">
-                        <h2 class="text-3xl font-bold text-slate-900 mb-2">Active Indonesia Portfolio</h2>
-                        <p class="text-slate-600">Verification of currently running tranches and the specific logic that cleared the Investment Committee (IC).</p>
+                        <h2 class="text-3xl font-bold text-slate-900 mb-2">Verified Active Portfolio (Indonesia)</h2>
+                        <p class="text-slate-600">Active precedents representing the "Green Light" mandate for the Lorena Group.</p>
                     </header>
 
-                    <div id="case-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                        <!-- JS Generated Case Study Cards -->
+                    <div id="case-grid" class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <!-- Populated by JS -->
                     </div>
 
-                    <div class="bg-slate-900 text-white p-10 rounded-2xl shadow-xl mt-12">
-                        <h3 class="text-xl font-bold mb-6">The Financial "Wholesale" Channel</h3>
+                    <div class="bg-slate-900 text-white p-10 rounded-3xl mt-12 shadow-xl">
+                        <h3 class="text-xl font-bold mb-8 text-amber-500 uppercase tracking-widest">D. Financial Intermediaries (Wholesale)</h3>
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
                             <div>
-                                <h4 class="font-bold text-amber-500 mb-2">Bank Shinhan Indonesia</h4>
+                                <h4 class="font-bold text-slate-200">5. Bank Shinhan Indonesia</h4>
                                 <p class="text-[10px] text-slate-400 font-bold uppercase mb-2">March 2024 | $200M Blue Finance</p>
-                                <p class="text-xs text-slate-300">IFC provides liquidity to the bank specifically for on-lending to marine, water, and plastic-neutral SMEs. <strong>Lesson:</strong> IFC uses local banks to reach smaller projects.</p>
+                                <p class="text-xs text-slate-400 leading-relaxed italic italic">Logic: IFC lends to the bank; the bank must on-lend to marine sustainability and water projects.</p>
+                                <a href="https://disclosures.ifc.org/project-detail/SII/48213/shinhan-id-debt" target="_blank" class="text-xs font-bold text-amber-500 underline mt-4 block">Ref: SII/48213</a>
                             </div>
                             <div>
-                                <h4 class="font-bold text-amber-500 mb-2">Bank SMBC Indonesia (BTPN)</h4>
+                                <h4 class="font-bold text-slate-200">6. Bank SMBC Indonesia (BTPN)</h4>
                                 <p class="text-[10px] text-slate-400 font-bold uppercase mb-2">Aug 2023 | $500M Social Bond</p>
-                                <p class="text-xs text-slate-300">Ring-fenced for SME social financing. Proves the IFC is the "First Mover" for thematic bonds in the Indonesian market.</p>
+                                <p class="text-xs text-slate-400 leading-relaxed italic italic">Logic: Funds ring-fenced for SME financing to increase archipelago resilience.</p>
+                                <a href="https://disclosures.ifc.org/project-detail/SII/47411/dcm-btpn-debt" target="_blank" class="text-xs font-bold text-amber-500 underline mt-4 block">Ref: SII/47411</a>
                             </div>
                         </div>
                     </div>
@@ -243,111 +250,115 @@
 
             <!-- 04. REGIONAL BENCHMARKS -->
             <section id="regional" class="page-view hidden p-12">
-                <div class="max-w-5xl space-y-12">
-                    <h2 class="text-3xl font-bold text-slate-900">Regional Benchmarks: What Neighbors Get</h2>
-                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                        <div class="bg-white p-6 rounded-xl border border-slate-200 relative overflow-hidden">
-                            <div class="absolute top-0 right-0 p-4 opacity-10 text-6xl font-bold">VN</div>
-                            <h4 class="font-bold text-slate-900">LG Innotek</h4>
-                            <p class="text-xs text-slate-400 mb-4">$200M Loan | High-Tech Mfg</p>
-                            <p class="text-xs text-slate-600"><strong>Logic:</strong> Aggressive funding for Export-Oriented Manufacturing hubs. Vietnam captures this by having ready "Plug-and-Play" zones.</p>
-                        </div>
-                        <div class="bg-white p-6 rounded-xl border border-slate-200 relative overflow-hidden">
-                            <div class="absolute top-0 right-0 p-4 opacity-10 text-6xl font-bold">PH</div>
-                            <h4 class="font-bold text-slate-900">Ayala Land</h4>
-                            <p class="text-xs text-slate-400 mb-4">$225M Loan | Green Real Estate</p>
-                            <p class="text-xs text-slate-600"><strong>Logic:</strong> Massive conglomerate ticket for Green Buildings (BRI Standards). Proves real estate is fundable if it's Green.</p>
-                        </div>
-                        <div class="bg-amber-50 border border-amber-200 p-6 rounded-xl relative overflow-hidden shadow-sm">
-                            <div class="absolute top-0 right-0 p-4 opacity-10 text-6xl font-bold">PNG</div>
-                            <h4 class="font-bold text-slate-900">Bismark Maritime</h4>
-                            <p class="text-xs text-slate-400 mb-4">$20M | Fleet Renewal</p>
-                            <p class="text-xs text-slate-600 italic">IFC funded ship renewal for logistics. <strong>Lorena Precedent:</strong> We fund transport fleets if they are critical to connectivity.</p>
-                        </div>
+                <div class="max-w-6xl space-y-12">
+                    <header class="border-b border-slate-100 pb-8">
+                        <h2 class="text-3xl font-bold text-slate-900 mb-2">Regional Benchmarks (The "Mature" Pipeline)</h2>
+                        <p class="text-slate-600">Projects illustrating what the IFC wants to execute in Indonesia but often lacks the right partners for.</p>
+                    </header>
+                    <div id="regional-grid" class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <!-- Populated by JS -->
                     </div>
                 </div>
             </section>
 
-            <!-- 05. TECHNICAL DEEP-DIVE -->
+            <!-- 05. TECHNICAL -->
             <section id="technical" class="page-view hidden p-12">
                 <div class="max-w-4xl space-y-12">
-                    <h2 class="text-3xl font-bold">The Technical Hard Truths</h2>
+                    <h2 class="text-3xl font-bold text-slate-900">Technical Hard Truths</h2>
                     <div class="grid grid-cols-1 gap-10">
-                        <div class="bg-white p-10 rounded-2xl border border-slate-200 shadow-sm">
-                            <h4 class="text-xl font-bold text-slate-900 mb-4">Mechanics of IDR "Soft" Loans</h4>
-                            <p class="text-sm text-slate-600 leading-relaxed mb-6">
-                                The "Softness" isn't in a cheap interest rate; it's in the <strong>Risk Absorption</strong>.
+                        <div class="bg-white p-10 rounded-3xl border border-slate-200 shadow-sm">
+                            <h4 class="text-xl font-bold text-slate-900 mb-4 underline decoration-amber-500">Mechanics of IDR "Soft" Loans</h4>
+                            <p class="text-sm text-slate-600 leading-relaxed mb-8">
+                                Softness is provided via <strong>Risk Absorption</strong>, not cheap rates. IFC takes the IDR Swap internally. You borrow and pay in local currency, eliminating FX-driven bankruptcy risks.
                             </p>
-                            <div class="flex gap-4 mb-8">
+                            <div class="flex gap-4">
                                 <div class="flex-1 bg-slate-50 p-4 rounded text-center text-[10px] font-bold text-slate-500 uppercase">REVENUE (IDR)</div>
                                 <div class="flex-1 bg-amber-50 p-4 rounded text-center text-[10px] font-bold text-amber-700 border border-amber-200">DEBT (IDR)</div>
                             </div>
-                            <p class="text-xs text-slate-600">
-                                <strong>Logic:</strong> IFC handles the cross-currency swap internally. Eka Sari borrows in Rupiah, pays in Rupiah, and eliminates FX-driven bankruptcy risks. This is the ultimate hedge for an Indonesian transport group.
-                            </p>
                         </div>
-                        <div class="bg-white p-10 rounded-2xl border border-slate-200 shadow-sm">
-                            <h4 class="text-xl font-bold text-slate-900 mb-4">HGB vs. Hak Milik (The Land Wall)</h4>
+                        <div class="p-10 bg-slate-50 border border-slate-200 rounded-3xl">
+                            <h4 class="text-xl font-bold text-slate-900 mb-4 underline decoration-amber-500">HGB vs. Hak Milik (The Wall)</h4>
                             <p class="text-sm text-slate-600 leading-relaxed">
-                                IFC cannot take individual land (Hak Milik) as collateral. Project financing mandates <strong>HGB (Right to Build)</strong>. We require corporate SPVs with 30-year HGB terms to match our long tenors.
+                                IFC cannot collateralize individual <em>Hak Milik</em> land. Project finance mandates <strong>HGB (Right to Build)</strong> in a corporate SPV. You must convert assets to clear Due Diligence.
                             </p>
                         </div>
                     </div>
                 </div>
             </section>
 
-            <!-- 06. ASSET LOGIC ENGINE -->
+            <!-- 06. ASSET LOGIC -->
             <section id="assets" class="page-view hidden p-12">
-                <div class="max-w-4xl mx-auto space-y-12">
-                    <h2 class="text-3xl font-bold text-center">Asset Eligibility Logic</h2>
-                    <p class="text-slate-600 text-center">Follow the flow to determine if your land/building is bankable.</p>
-
+                <div class="max-w-4xl mx-auto space-y-12 text-center">
+                    <h2 class="text-3xl font-bold">Asset Logic Flow</h2>
                     <div class="flex flex-col items-center">
-                        <div class="w-full bg-slate-900 text-white p-6 rounded-xl text-center shadow-lg max-w-lg">
-                            <h3 class="font-bold">Usage: Productive vs Speculative</h3>
-                        </div>
-                        <div class="h-10 w-px bg-slate-300"></div>
+                        <div class="w-full bg-slate-900 text-white p-6 rounded-xl max-w-lg shadow-lg font-bold uppercase text-xs tracking-widest">Step 1: Usage Mandate</div>
+                        <div class="flow-arrow h-12"></div>
                         <div class="grid grid-cols-2 gap-12 w-full">
-                            <div class="p-8 bg-rose-50 border border-rose-200 rounded-2xl text-center">
+                            <div class="p-8 bg-rose-50 border border-rose-200 rounded-2xl">
                                 <h4 class="text-rose-800 font-bold mb-2">❌ SPECULATIVE</h4>
-                                <p class="text-[10px] text-rose-600 uppercase mb-4">Resi / Land Banking / Hotels</p>
-                                <p class="text-xs text-rose-700">Holding land for value gain. <strong>IFC: Not Eligible.</strong></p>
+                                <p class="text-xs text-rose-700 leading-relaxed italic">Residential, Land Banking, Standard Hotels. <br><strong>Decision: Rejected.</strong></p>
                             </div>
-                            <div class="p-8 bg-emerald-50 border border-emerald-200 rounded-2xl text-center shadow-sm">
+                            <div class="p-8 bg-emerald-50 border border-emerald-200 rounded-2xl shadow-sm">
                                 <h4 class="text-emerald-800 font-bold mb-2">✅ PRODUCTIVE</h4>
-                                <p class="text-[10px] text-emerald-600 uppercase mb-4">Logistics / Cold Chain / Hubs</p>
-                                <p class="text-xs text-emerald-700">Assets that facilitate supply chain flow. <strong>IFC: Bankable.</strong></p>
+                                <p class="text-xs text-emerald-700 leading-relaxed italic">Logistics, Cold Chain, Industrial Hubs. <br><strong>Decision: Bankable.</strong></p>
                             </div>
                         </div>
-                        <div class="h-10 w-px bg-slate-300"></div>
-                        <div class="bg-white p-8 rounded-2xl border border-slate-200 w-full text-center">
-                            <h4 class="font-bold text-slate-800 mb-4 uppercase text-xs tracking-widest">Technicals Requirement</h4>
-                            <p class="text-xs text-slate-600">Clean HGB Title + EDGE/LEED Certification + 10-year Rental Off-take.</p>
+                        <div class="flow-arrow h-12"></div>
+                        <div class="bg-white p-10 rounded-3xl border border-slate-200 w-full text-left">
+                            <h4 class="text-xs font-bold text-slate-500 uppercase mb-4 tracking-widest">Standards Requirement</h4>
+                            <ul class="grid grid-cols-2 gap-4 text-xs text-slate-600">
+                                <li>• Clean HGB Title (Corporate SPV)</li>
+                                <li>• EDGE Green Certification</li>
+                                <li>• Audited 3-Year Operational Flow</li>
+                                <li>• Zero integrity litigation on land</li>
+                            </ul>
                         </div>
                     </div>
                 </div>
             </section>
 
-            <!-- 07. LORENA AUDIT -->
+            <!-- 07. AUDIT & FEEDBACK -->
             <section id="audit" class="page-view hidden p-12">
-                <div class="max-w-5xl space-y-12">
-                    <h2 class="text-3xl font-bold">Lorena Initiatives: Strategic Critique</h2>
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-                        <div class="p-8 bg-emerald-50 border-l-4 border-emerald-500 rounded-r-2xl">
-                            <h4 class="font-bold text-emerald-900 mb-4">High Alignment (Fundable)</h4>
-                            <ul class="space-y-4 text-sm text-emerald-800">
-                                <li><strong>• Cold-Chain Logistics Hubs:</strong> Converting depots to green hubs. This matches the LOGOS/NWP precedence perfectly.</li>
-                                <li><strong>• Export Enablement Zones:</strong> Physical zones for SME processing. Matches Sayurbox logic.</li>
-                                <li><strong>• Low-Carbon Fleet Renewal:</strong> Transitioning transport to EV/Low-emission. Matches Bismark Maritime logic.</li>
+                <div class="max-w-5xl space-y-12 mx-auto">
+                    <h2 class="text-3xl font-bold">Lorena Audit: Strategic Critique</h2>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                        <div class="p-10 critique-green rounded-r-3xl shadow-sm">
+                            <h4 class="font-bold text-emerald-900 text-xl mb-4 uppercase tracking-tighter">The Green Lights ✅</h4>
+                            <ul class="space-y-4 text-sm text-emerald-800 font-medium">
+                                <li>• <strong>Green Logistics Winning:</strong> LOGOS/NWP prove that retrofitting depots is the fastest path.</li>
+                                <li>• <strong>Fleet Renewal Possible:</strong> Bismark Maritime is your precedent. Frame as "Archipelago Connectivity."</li>
+                                <li>• <strong>Local Currency:</strong> IFC structures IDR debt to eliminate borrower FX risk.</li>
                             </ul>
                         </div>
-                        <div class="p-8 bg-rose-50 border-l-4 border-rose-500 rounded-r-2xl">
-                            <h4 class="font-bold text-rose-900 mb-4">False Alignment (Rejectable)</h4>
-                            <ul class="space-y-4 text-sm text-rose-800">
-                                <li><strong>• SME "Apps" or Software:</strong> No asset backing. IFC is not a VC firm for seed software.</li>
-                                <li><strong>• General Land Development:</strong> Standard residential or hotel projects without a massive green story.</li>
-                                <li><strong>• Basic Commodity Transport:</strong> Simple bus routes without "Additionality" (BCA/Mandiri could fund these).</li>
+                        <div class="p-10 critique-red rounded-r-3xl shadow-sm">
+                            <h4 class="font-bold text-rose-900 text-xl mb-4 uppercase tracking-tighter">The Red Flags ❌</h4>
+                            <ul class="space-y-4 text-sm text-rose-800 font-medium">
+                                <li>• <strong>Land Banking:</strong> Passive land is ineligible; must be a productive asset.</li>
+                                <li>• <strong>Legacy Diesel:</strong> Funding for standard diesel is closed. Must be EV or Euro 6.</li>
+                                <li>• <strong>Governance:</strong> Requires separation between family and board management.</li>
                             </ul>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-900 text-white p-12 rounded-3xl shadow-2xl">
+                        <h4 class="text-xl font-bold mb-6 text-amber-500 uppercase tracking-widest text-center">Immediate Recommendation</h4>
+                        <div class="space-y-8">
+                            <p class="text-sm leading-relaxed text-center max-w-2xl mx-auto">Prepare a Concept Note for <strong>"The Green Logistics Transition"</strong> focused on Jakarta/Bogor depot conversion into EDGE-certified hubs.</p>
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                                <div class="bg-slate-800 p-6 rounded-2xl border border-slate-700">
+                                    <p class="text-[10px] font-bold text-slate-500 uppercase">Target</p>
+                                    <p class="text-xs text-slate-300 mt-2 leading-relaxed">Bogor/Jakarta multi-story hubs.</p>
+                                </div>
+                                <div class="bg-slate-800 p-6 rounded-2xl border border-slate-700">
+                                    <p class="text-[10px] font-bold text-slate-500 uppercase">Operations</p>
+                                    <p class="text-xs text-slate-300 mt-2 leading-relaxed">Cold chain fleet renewal.</p>
+                                </div>
+                                <div class="bg-slate-800 p-6 rounded-2xl border border-slate-700">
+                                    <p class="text-[10px] font-bold text-slate-500 uppercase">Instrument</p>
+                                    <p class="text-xs text-slate-300 mt-2 leading-relaxed">$30M IDR Senior Loan.</p>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -356,25 +367,11 @@
             <!-- 08. READINESS -->
             <section id="readiness" class="page-view hidden p-12">
                 <div class="max-w-4xl space-y-12">
-                    <h2 class="text-3xl font-bold">Pathway to Capital (12-24 Months)</h2>
-                    <div class="space-y-10 relative">
-                        <div class="absolute left-4 top-0 bottom-0 w-px bg-slate-200"></div>
-                        
-                        <div class="relative pl-12">
-                            <div class="absolute left-2.5 top-1.5 w-3 h-3 rounded-full bg-slate-300"></div>
-                            <h4 class="font-bold text-slate-900">Month 1-4: Concept & Eligibility</h4>
-                            <p class="text-xs text-slate-500 mt-2 italic">Submission of Concept Note. Testing for "Additionality".</p>
-                        </div>
-                        <div class="relative pl-12">
-                            <div class="absolute left-2.5 top-1.5 w-3 h-3 rounded-full bg-amber-600 shadow-lg"></div>
-                            <h4 class="font-bold text-slate-900">Month 5-10: Deep Due Diligence</h4>
-                            <p class="text-xs text-slate-500 mt-2 italic">Legal audit of HGB titles. ESG site visits. Shareholder integrity IDD.</p>
-                        </div>
-                        <div class="relative pl-12">
-                            <div class="absolute left-2.5 top-1.5 w-3 h-3 rounded-full bg-slate-300"></div>
-                            <h4 class="font-bold text-slate-900">Month 11-18: Board Approval & Drawdown</h4>
-                            <p class="text-xs text-slate-500 mt-2 italic">Negotiation of Legal Loan Agreements. First tranche release.</p>
-                        </div>
+                    <h2 class="text-3xl font-bold">Readiness Pathway</h2>
+                    <div class="relative border-l-4 border-slate-200 ml-6 pl-10 space-y-12 py-6">
+                        <div class="relative"><div class="absolute -left-[54px] top-1 w-6 h-6 rounded-full bg-slate-300 border-4 border-white"></div><h4 class="font-bold text-xl uppercase tracking-tighter">Month 1-4: Concept Alignment</h4><p class="text-sm text-slate-500 mt-1 italic">Testing for 'Additionality' and Development Impact.</p></div>
+                        <div class="relative"><div class="absolute -left-[54px] top-1 w-6 h-6 rounded-full bg-amber-600 border-4 border-white shadow-lg"></div><h4 class="font-bold text-xl text-amber-900 uppercase tracking-tighter">Month 5-10: Due Diligence</h4><p class="text-sm text-slate-500 mt-1 italic">Legal audit of HGB titles and ESG Performance Standard visits.</p></div>
+                        <div class="relative"><div class="absolute -left-[54px] top-1 w-6 h-6 rounded-full bg-slate-300 border-4 border-white"></div><h4 class="font-bold text-xl uppercase tracking-tighter">Month 11-18: Board Vote</h4><p class="text-sm text-slate-500 mt-1 italic">Disbursement and first capital drawdown.</p></div>
                     </div>
                 </div>
             </section>
@@ -383,127 +380,145 @@
     </div>
 
     <script>
-        // --- DATA: PORTFOLIO ---
-        const caseStudies = [
-            {
-                name: "NWP Property (Nexus)",
-                id: "41344",
-                amount: "$53 Million",
-                type: "Sustainability Loan",
-                logic: "Retail & logistics hubs. Won as a 'Decarbonization' play. Interest rate tied to EDGE Green Building certifications.",
-                link: "https://disclosures.ifc.org/project-detail/SII/41344/nwp-retail"
+        // --- DATA OBJECTS ---
+        const indonesiaCases = [
+            { 
+                category: "A. Real Estate & Logistics",
+                title: "1. NWP Property (PT Nirvana)", 
+                deal: "$53 Million | Sustainability-Linked Loan",
+                asset: "Community retail malls and logistics distribution centers.",
+                logic: "<b>Platform Approach:</b> Pitched a 'platform' connecting tier-2 cities. <br><b>Decarbonization:</b> Interest rate tied to EDGE Green Building certification.",
+                relevance: "Proves IFC funds retrofits if it reduces emissions. Platform logic is key.",
+                link: "https://disclosures.ifc.org/project-detail/SII/47974/nwp-indonesia" 
             },
-            {
-                name: "LOGOS Indonesia",
-                id: "47192",
-                amount: "$120 Million",
-                type: "Green Loan",
-                logic: "Construction of modern warehouses in Greater Jakarta. Solves national logistics friction points for e-commerce/FMCG.",
-                link: "https://disclosures.ifc.org/project-detail/SII/47192/logos-id-green"
+            { 
+                category: "A. Real Estate & Logistics",
+                title: "2. LOGOS Indonesia", 
+                deal: "$120 Million | Green Senior Debt",
+                asset: "Modern logistics hubs in Cikarang and Cibitung.",
+                logic: "<b>Critical Infrastructure:</b> Directly lowers national logistics costs. <br><b>Blue-Chip Tenants:</b> MNC leases (Unilever, Shopee) made cash flow 'bankable'.",
+                relevance: "Demonstrates high appetite for specialized industrial connectivity hubs.",
+                link: "https://disclosures.ifc.org/project-detail/SII/43835/logos-indo-2020" 
             },
-            {
-                name: "Sayurbox",
-                id: "46096",
-                amount: "$10 Million",
-                type: "Equity Investment",
-                logic: "Agrotech/Supply Chain. Asset-light on land but heavy on logistics efficiency for smallholder farmers.",
-                link: "https://disclosures.ifc.org/project-detail/SII/46096/sayurbox"
+            { 
+                category: "B. Agribusiness",
+                title: "3. Sayurbox", 
+                deal: "$10 Million | Equity Investment", 
+                asset: "Tech-enabled cold chain and fresh produce platform.",
+                logic: "<b>Removing Middleman:</b> Solves post-harvest loss. <br><b>Asset-Light:</b> A logistics play, avoiding high land dispute risks.",
+                relevance: "Lorena should position its refrigerated trucks as the 'Physical Internet' for agriculture.",
+                link: "https://disclosures.ifc.org/project-detail/SII/46096/sayurbox" 
             },
-            {
-                name: "Medela Potentia",
-                id: "48043",
-                amount: "~$12 Million",
-                type: "Equity (IPO Cornerstone)",
-                logic: "Health Distribution. Aligned with Govt Local Content (TKDN) requirements for medical manufacturing.",
-                link: "https://disclosures.ifc.org/project-detail/SII/48043/medela-potentia"
+            { 
+                category: "C. Healthcare",
+                title: "4. PT Medela Potentia (Argon)", 
+                deal: "IDR 197 Billion (~$12M) | Equity", 
+                asset: "Medical device distribution and manufacturing.",
+                logic: "<b>Import Substitution:</b> Aligned with Govt TKDN (Local Content) push. <br><b>Local Exit:</b> Proved IFC willingness to exit via IDX IPO.",
+                relevance: "Shows IFC is comfortable with IDR-denominated growth capital and IDX exits.",
+                link: "https://disclosures.ifc.org/project-detail/SII/49827/medela-lotus" 
             }
         ];
 
-        // --- CORE NAVIGATION ---
-        function showPage(id) {
-            // Hide all pages
-            document.querySelectorAll('.page-view').forEach(p => p.classList.add('hidden'));
-            
-            // Show target page
-            const target = document.getElementById(id);
-            if(target) {
-                target.classList.remove('hidden');
-                target.classList.add('fade-in');
+        const regionalCases = [
+            {
+                category: "Vietnam | High-Tech Mfg",
+                title: "LG Innotek",
+                deal: "$200 Million | Senior Debt",
+                asset: "High-tech smartphone camera module manufacturing cluster.",
+                logic: "<b>Export-Oriented:</b> IFC aggressively funds manufacturing that generates high-skill jobs. Vietnam wins by providing 'plug-and-play' industrial zones.",
+                relevance: "Targeting high-value export logistics increases bankability.",
+                link: "https://disclosures.ifc.org/project-detail/SII/48933/lgi-vn"
+            },
+            {
+                category: "Philippines | Green RE",
+                title: "Ayala Land",
+                deal: "$225 Million | SLL",
+                asset: "Sustainable commercial and residential real estate portfolio.",
+                logic: "<b>Conglomerate SLL:</b> Ayala accessed huge capital by committing to the Building Resilience Index across the entire parent portfolio.",
+                relevance: "Greening a conglomerate's entire network (depots/fleet) unlocks debt at scale.",
+                link: "https://disclosures.ifc.org/project-detail/SII/45946/ali-sll"
+            },
+            {
+                category: "PNG | Transport / Shipping",
+                title: "Bismark Maritime",
+                deal: "$20 Million | Fleet Renewal",
+                asset: "Modernization of domestic shipping fleet and logistics vessels.",
+                logic: "<b>CRITICAL PRECEDENT:</b> Funded fleet renewal because it solved 'Archipelago Connectivity'. In island nations, fleet efficiency IS economic lifeblood.",
+                relevance: "<b>THE SMOKING GUN:</b> Proves IFC will fund bus fleet upgrades if framed as 'Connectivity Infrastructure' for an archipelago.",
+                link: "https://disclosures.ifc.org/project-detail/AS-ESRS/48852/project-otto"
             }
+        ];
 
-            // Reset Nav active state
-            document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
-            const activeBtn = document.getElementById('btn-' + id);
-            if(activeBtn) activeBtn.classList.add('active');
-
-            // Scroll to top
+        function showPage(id) {
+            document.querySelectorAll('.page-view').forEach(p => p.classList.add('hidden'));
+            const target = document.getElementById(id);
+            if(target) { target.classList.remove('hidden'); target.classList.add('fade-in'); }
+            document.querySelectorAll('.nav-link').forEach(n => n.classList.remove('active'));
+            const btn = document.getElementById('btn-' + id);
+            if(btn) btn.classList.add('active');
             document.getElementById('main-scroller').scrollTop = 0;
         }
 
-        // --- RENDER CASES ---
-        function renderCaseStudies() {
-            const grid = document.getElementById('case-grid');
-            grid.innerHTML = caseStudies.map(c => `
-                <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm logic-card flex flex-col h-full">
+        function renderGrids() {
+            const indGrid = document.getElementById('case-grid');
+            indGrid.innerHTML = indonesiaCases.map(c => `
+                <div class="logic-card bg-white p-6 rounded-2xl border border-slate-200 flex flex-col h-full">
                     <div class="flex justify-between items-start mb-4">
-                        <div class="bg-slate-50 px-2 py-1 rounded text-[10px] font-bold text-slate-500 uppercase">ID: ${c.id}</div>
-                        <div class="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-1 rounded">Active</div>
+                        <span class="text-[9px] font-bold text-slate-400 uppercase tracking-wide">${c.category}</span>
+                        <span class="text-[9px] font-bold text-emerald-700 bg-emerald-50 px-2 py-1 rounded uppercase tracking-tighter">Active Project</span>
                     </div>
-                    <h3 class="text-xl font-bold text-slate-900 mb-1">${c.name}</h3>
-                    <p class="text-xs font-bold text-amber-700 mb-4">${c.amount} | ${c.type}</p>
-                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-100 mb-6 flex-grow">
-                        <p class="text-[10px] font-bold text-slate-400 uppercase mb-2">Deal Logic</p>
-                        <p class="text-[11px] text-slate-700 italic leading-relaxed">${c.logic}</p>
+                    <h4 class="text-xl font-bold text-slate-900 mb-1 leading-tight">${c.title}</h4>
+                    <p class="text-xs font-bold text-amber-600 mb-4">${c.deal}</p>
+                    <div class="space-y-4 text-[11px] text-slate-700 leading-relaxed mb-6">
+                        <p><b>The Asset:</b> ${c.asset}</p>
+                        <p><b>Deal Logic:</b> ${c.logic}</p>
                     </div>
-                    <a href="${c.link}" target="_blank" class="text-xs font-bold text-center border border-slate-900 py-2 rounded-lg hover:bg-slate-900 hover:text-white transition-all">
-                        View Official Disclosure →
-                    </a>
+                    <div class="relevance-tag mt-auto"><b>Lorena Relevance:</b> ${c.relevance}</div>
+                    <a href="${c.link}" target="_blank" class="mt-6 block w-full text-xs font-bold text-center border border-slate-900 py-3 rounded-lg hover:bg-slate-900 hover:text-white transition-all uppercase tracking-tighter">Official Disclosure →</a>
+                </div>
+            `).join('');
+
+            const regGrid = document.getElementById('regional-grid');
+            regGrid.innerHTML = regionalCases.map(c => `
+                <div class="logic-card bg-white p-6 rounded-2xl border border-slate-200 flex flex-col h-full ${c.title.includes('Bismark') ? 'ring-2 ring-amber-500 bg-amber-50/20' : ''}">
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="text-[9px] font-bold text-slate-400 uppercase tracking-wide">${c.category}</span>
+                        <span class="text-[9px] font-bold text-blue-700 bg-blue-50 px-2 py-1 rounded uppercase tracking-tighter">Benchmark</span>
+                    </div>
+                    <h4 class="text-xl font-bold text-slate-900 mb-1 leading-tight">${c.title}</h4>
+                    <p class="text-xs font-bold text-amber-600 mb-4">${c.deal}</p>
+                    <div class="space-y-4 text-[11px] text-slate-700 leading-relaxed mb-6">
+                        <p><b>The Asset:</b> ${c.asset}</p>
+                        <p><b>Deal Logic:</b> ${c.logic}</p>
+                    </div>
+                    <div class="relevance-tag mt-auto"><b>Lesson:</b> ${c.relevance}</div>
+                    <a href="${c.link}" target="_blank" class="mt-6 block w-full text-xs font-bold text-center border border-slate-900 py-3 rounded-lg hover:bg-slate-900 hover:text-white transition-all uppercase tracking-tighter">View IFC Record →</a>
                 </div>
             `).join('');
         }
 
-        // --- INIT CHARTS ---
-        function initCharts() {
+        window.onload = function() {
+            renderGrids();
             const ctx = document.getElementById('chartGap').getContext('2d');
             new Chart(ctx, {
                 type: 'bar',
                 data: {
                     labels: ['Indonesia', 'Vietnam', 'Philippines'],
                     datasets: [
-                        {
-                            label: 'Share of ASEAN GDP (%)',
-                            data: [35, 9, 8],
-                            backgroundColor: '#E2E8F0',
-                            borderRadius: 4
-                        },
-                        {
-                            label: 'IFC Portfolio Intensity (%)',
-                            data: [14, 28, 11],
-                            backgroundColor: '#B45309',
-                            borderRadius: 4
-                        }
+                        { label: 'GDP Share of ASEAN (%)', data: [35, 9, 8], backgroundColor: '#E2E8F0', borderRadius: 4 },
+                        { label: 'IFC Portfolio Intensity (%)', data: [14, 28, 11], backgroundColor: '#B45309', borderRadius: 4 }
                     ]
                 },
                 options: {
                     responsive: true,
                     maintainAspectRatio: false,
                     plugins: { legend: { position: 'bottom', labels: { font: { size: 10 } } } },
-                    scales: {
-                        y: { beginAtZero: true, grid: { display: false } },
-                        x: { grid: { display: false }, ticks: { font: { size: 10, weight: 'bold' } } }
-                    }
+                    scales: { y: { beginAtZero: true, grid: { display: false } }, x: { grid: { display: false }, ticks: { font: { size: 10, weight: 'bold' } } } }
                 }
             });
-        }
-
-        // --- BOOTSTRAP ---
-        window.onload = function() {
-            renderCaseStudies();
-            initCharts();
-            // Default view
             showPage('dashboard');
         };
-
     </script>
 </body>
 </html>
